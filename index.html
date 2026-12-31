@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Motion Mirror, a playground project by Avishek Bhagat</title>
+<meta name="description" content="Move in front of your camera and a glowing wireframe human copies you in real time. Face, hand and body tracking run in your browser; nothing is uploaded.">
+<meta property="og:title" content="Motion Mirror">
+<meta property="og:description" content="A glowing wireframe human that copies your movements in real time, right in the browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://avishekbhagat.github.io/motion-mirror/">
+<meta property="og:image" content="https://avishekbhagat.github.io/motion-mirror/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body>
+<header class="top">
+  <a class="who" href="https://avishekbhagat.github.io/">Avishek Bhagat</a>
+  <nav><a href="https://avishekbhagat.github.io/#f-play">Playground</a><a href="https://github.com/avishekbhagat/motion-mirror" target="_blank" rel="noopener">Code on GitHub</a></nav>
+</header>
+
+<main>
+  <section class="stage" aria-label="Motion Mirror demo">
+    <canvas id="scene" aria-hidden="true"></canvas>
+
+    <div class="intro" id="intro">
+      <p class="kicker">Playground, project 01</p>
+      <h1>Motion Mirror</h1>
+      <p class="lede">Move in front of your camera and the wireframe copies you from head to toe: face, arms, legs and every finger.</p>
+      <div class="actions">
+        <button class="btn" id="startBtn" type="button">Start camera</button>
+        <a class="btn line" href="#how">How it works</a>
+      </div>
+      <p class="privacy">Tracking runs on your device. The video never leaves your browser and nothing is recorded.</p>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </div>
+
+    <aside class="scan" id="scan" aria-label="Camera view with tracking overlay">
+      <video id="video" playsinline muted></video>
+      <canvas id="overlay"></canvas>
+      <div class="scanline" aria-hidden="true"></div>
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <div class="hud">
+        <div class="hud-row"><span class="dot" id="dotFace"></span>Face <b id="hFace">0</b> points</div>
+        <div class="hud-row"><span class="dot" id="dotHands"></span>Hands <b id="hHands">0</b> of 2</div>
+        <div class="hud-row"><span class="dot" id="dotBody"></span>Body <b id="hBody">0</b> points</div>
+        <div class="hud-row muted"><b id="hFps">0</b> fps, <b id="hTotal">0</b> points tracked</div>
+      </div>
+      <p class="scan-idle" id="scanIdle">Camera off</p>
+      <button class="stop" id="stopBtn" type="button" hidden>Stop camera</button>
+    </aside>
+  </section>
+
+  <section class="how" id="how">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><h3>See</h3><p>Your webcam feed goes straight into three MediaPipe models running in WebAssembly on your GPU: a body model (33 points), a hand model (21 points per hand) and a face mesh (478 points).</p></li>
+      <li><h3>Smooth</h3><p>Raw points jitter from frame to frame, so each one is filtered and mirrored, and the hands are attached to the right wrists by matching them in the image.</p></li>
+      <li><h3>Move</h3><p>The points drive a wireframe figure in Three.js. Limbs are stretched between joints, the head turns with your face and opens its mouth with yours, and a bloom pass makes it glow.</p></li>
+    </ol>
+    <div class="built">
+      <p>Built with MediaPipe Tasks Vision, Three.js and plain JavaScript. No build step, no server.</p>
+      <div class="actions"><a class="btn" href="https://github.com/avishekbhagat/motion-mirror" target="_blank" rel="noopener">View the code on GitHub</a><a class="btn line" href="https://avishekbhagat.github.io/#f-play">Back to the playground</a></div>
+    </div>
+  </section>
+</main>
+
+<script type="module" src="js/app.js?v=5"></script>
+</body>
+</html>
